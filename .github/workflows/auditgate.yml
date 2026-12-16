@@ -1,0 +1,15 @@
+name: AuditGate
+on: pull_request
+jobs:
+  auditgate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: softalpha0/auditgate/apps/ci@main
+        with:
+          jira-site-id: ${{ vars.AUDITGATE_JIRA_SITE_ID }}
+          jira-email: ${{ vars.AUDITGATE_JIRA_EMAIL }}
+          jira-token: ${{ secrets.AUDITGATE_JIRA_TOKEN }}
+          signing-secret: ${{ secrets.AUDITGATE_SIGNING_SECRET }}
